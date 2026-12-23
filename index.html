@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coonsolides · Consultorio empresarial</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header>
+  <a class="marca" href="index.html">
+    <svg viewBox="0 0 64 32" aria-hidden="true"><path d="M20 4a12 12 0 1 0 0 24c10 0 14-24 24-24a12 12 0 1 1 0 24C34 28 30 4 20 4Z" fill="none" stroke="url(#g)" stroke-width="7"/><defs><linearGradient id="g"><stop stop-color="#6fd00a"/><stop offset="1" stop-color="#045d17"/></linearGradient></defs></svg>
+    <span>C<b>oo</b>NSOLIDES</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="index.html" class="activo">Inicio</a>
+    <a href="juridico.html" class="">Consultorio jurídico</a>
+    <a href="financiero.html" class="">Consultorio financiero</a>
+  </nav>
+</header>
+<div class="barra">
+  <div role="group" aria-label="Accesibilidad">
+    <button type="button" id="menos" aria-label="Reducir letra">A−</button>
+    <button type="button" id="mas" aria-label="Aumentar letra">A+</button>
+    <button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+    <button type="button" id="leer">🔊 Leer página</button>
+    <button type="button" id="callar">⏹ Detener</button>
+  </div>
+  <div><b>Versión de muestra</b></div>
+</div>
+<main id="contenido">
+  
+  
+<section class="portada">
+  <img src="logo.png" alt="Coonsolides, consultoría integral: asesoría, estrategia y crecimiento">
+  <h1>Sabemos que una duda a tiempo evita un problema grande</h1>
+  <p>Consulte sus inquietudes jurídicas y financieras, pensadas para micro, pequeñas y medianas empresas de Colombia. Respuestas con su fuente a la vista.</p>
+</section>
+<section class="institucional">
+  <article class="verde ancho">
+    <h2>¿Quiénes somos?</h2>
+    <p>Somos Coonsolides, cooperativa para la consolidación empresarial y social, dedicada a la asesoría, capacitación y consultoría para empresas públicas y privadas, personas y sociedad, con el propósito de optimizar sus recursos y potenciar su desarrollo.</p>
+    <p><b>Nivel empresarial:</b> fortalecemos el talento humano y los procesos jurídicos, financieros, tecnológicos, ambientales y de calidad, para aumentar la productividad, la rentabilidad y la competitividad, con seguridad en el trabajo.</p>
+    <p><b>Nivel social:</b> impulsamos una sociedad más digna y equitativa, despertando en las personas iniciativas de crecimiento personal y profesional desde una óptica financiera.</p>
+    <p><b>Nivel de formación:</b> capacitamos para desarrollar talentos, liderazgo e investigación, y para incentivar la creación de empresas, aplicando el conocimiento en la búsqueda permanente de calidad y eficiencia.</p>
+  </article>
+  <article class="verde">
+    <h2>Misión</h2>
+    <p>“COONSOLIDES” es una organización orientada a la prestación de servicios de formación, asesorías y consultorías para desarrollo integral de las empresas públicas y privadas, los individuos, las familias, la sociedad en general y su entorno que permita reinventarse, optimizar sus recursos productivos y ser líderes en el mercado.</p>
+  </article>
+  <article class="verde claro">
+    <h2>Visión</h2>
+    <p>Ser una Cooperativa con proyección latinoamericana e incidencia global, reconocida por el desarrollo integral y consolidación de las empresas, los individuos y sociedad en general, a través de la prestación de servicios de profesionales especializados en distintas disciplinas que contribuyan al desarrollo, crecimiento sostenible y maximización de la rentabilidad empresarial.</p>
+  </article>
+</section>
+<section class="video">
+  <p class="sin-video">▶ Aquí se mostrará el video de Coonsolides.</p>
+</section>
+<script>
+// PEGUE AQUÍ, ENTRE LAS COMILLAS, EL ENLACE DE SU VIDEO DE YOUTUBE
+const ENLACE_VIDEO = "";
+
+const codigo = (ENLACE_VIDEO.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/) || [])[1];
+if (codigo) {
+  const marco = document.createElement('iframe');
+  marco.title = 'Video de Coonsolides';
+  marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  marco.allowFullscreen = true;
+  marco.referrerPolicy = 'strict-origin-when-cross-origin';
+  marco.src = `https://www.youtube-nocookie.com/embed/${codigo}?autoplay=1&mute=1&loop=1&playlist=${codigo}&playsinline=1`;
+  const nota = document.createElement('p');
+  nota.textContent = 'El video inicia sin sonido. Actívelo en el icono del altavoz.';
+  document.querySelector('.video').replaceChildren(marco, nota);
+}
+</script>
+<section class="pasos">
+  <div><span>1</span><h3>Pregunte</h3><p>Escriba su duda con sus propias palabras.</p></div>
+  <div><span>2</span><h3>Revise la fuente</h3><p>Cada respuesta indica el documento y la página.</p></div>
+  <div><span>3</span><h3>Reciba acompañamiento</h3><p>Si su caso lo necesita, hable con un profesional.</p></div>
+</section>
+
+</main>
+<footer>
+  <p><strong>Cooperativa para la Consolidación Empresarial y Social.</strong>
+  La información es orientativa y no reemplaza la asesoría de un profesional para su caso.</p>
+  <p class="contacto">
+    
+    
+  </p>
+</footer>
+
+<script src="app.js" data-sesion=""></script>
+</body>
+</html>
