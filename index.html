@@ -59,19 +59,27 @@
 </section>
 <script>
 // PEGUE AQUÍ, ENTRE LAS COMILLAS, EL ENLACE DE SU VIDEO DE YOUTUBE
-const ENLACE_VIDEO = "https://youtu.be/zQqLbUnWkRU";
+const ENLACE_VIDEO = "";
 
 const codigo = (ENLACE_VIDEO.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/) || [])[1];
 if (codigo) {
-  const marco = document.createElement('iframe');
-  marco.title = 'Video de Coonsolides';
-  marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  marco.allowFullscreen = true;
-  marco.referrerPolicy = 'strict-origin-when-cross-origin';
-  marco.src = `https://www.youtube-nocookie.com/embed/${codigo}?autoplay=1&mute=1&loop=1&playlist=${codigo}&playsinline=1`;
+  const hueco = document.createElement('div');
+  hueco.id = 'reproductor';
   const nota = document.createElement('p');
-  nota.textContent = 'El video inicia sin sonido. Actívelo en el icono del altavoz.';
-  document.querySelector('.video').replaceChildren(marco, nota);
+  nota.innerHTML = 'El video inicia sin sonido. Si no arranca, tóquelo para reproducirlo. ' +
+    `<a href="https://youtu.be/${codigo}" target="_blank" rel="noopener">Ver en YouTube</a>`;
+  document.querySelector('.video').replaceChildren(hueco, nota);
+
+  // Los celulares exigen: sin sonido, dentro de la página y orden de reproducir al estar listo
+  window.onYouTubeIframeAPIReady = () => new YT.Player('reproductor', {
+    videoId: codigo,
+    width: '100%',
+    playerVars: { autoplay: 1, mute: 1, playsinline: 1, loop: 1, playlist: codigo, rel: 0 },
+    events: { onReady: e => { e.target.mute(); e.target.playVideo(); } }
+  });
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  document.body.appendChild(api);
 }
 </script>
 <section class="pasos">
